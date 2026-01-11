@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handlekurv</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 1rem;
+      background-color: #f8f8f8;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      max-width: 400px;
+      margin: auto;
+    }
+    li {
+      margin: 0.5rem 0;
+    }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Handlekurv</h1>
+  <ul id="cart-list"></ul>
+  <div style="text-align:center;">
+    <button onclick="emptyCart()">Tøm Handlekurv</button>
+    <a href="index.html"><button>Tilbake til butikk</button></a>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartList = document.getElementById("cart-list");
+
+    function renderCart() {
+      cartList.innerHTML = "";
+      if (cart.length === 0) {
+        cartList.innerHTML = "<li>Handlekurven er tom.</li>";
+      } else {
+        cart.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          cartList.appendChild(li);
+        });
+      }
+    }
+
+    function emptyCart() {
+      cart = [];
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

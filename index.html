@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidløse Klokker - Hjem</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #444;
+    }
+    nav a {
+      color: white;
+      padding: 1rem;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background-color: #666;
+    }
+    .produkter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .produkt {
+      width: 300px;
+      background-color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .produkt img {
+      max-width: 100%;
+      height: auto;
+    }
+    .kurv {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      width: 220px;
+    }
+    .kurv h3 {
+      margin: 0;
+    }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    #toggle-cart {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #333;
+      padding: 0;
+      margin-left: 8px;
+    }
+    #cart-content a {
+      display: block;
+      margin-top: 0.5rem;
+      text-align: center;
+      color: #333;
+      text-decoration: none;
+    }
+    #cart-content a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tidløse Klokker</h1>
+    <p>Elegante klokker for enhver stil</p>
+  </header>
+  <nav>
+    <a href="index.html">Hjem</a>
+    <a href="product.html">Alle Produkter</a>
+    <a href="info.html">Info</a>
+  </nav>
+
+  <div class="kurv" id="cart-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Handlekurv</h3>
+      <button id="toggle-cart">−</button>
+    </div>
+    <div id="cart-content">
+      <ul id="cart-items"></ul>
+      <button onclick="emptyCart()">Tøm Handlekurv</button>
+      <a href="cart.html">Se hele handlekurven</a>
+    </div>
+  </div>
+
+  <main class="produkter">
+    <div class="produkt">
+      <img src="images/rolex.webp" alt="Rolex Klokke">
+      <h2>Rolex Klokke</h2>
+      <p>En luksuriøs klassiker for ekte entusiaster.</p>
+      <button onclick="addToCart('Rolex Klokke')">Legg i handlekurv</button>
+    </div>
+
+    <div class="produkt">
+      <img src="images/bluesub.jpg" alt="Blå Submariner">
+      <h2>Blå Submariner</h2>
+      <p>Sporty eleganse med tidløs appell.</p>
+      <button onclick="addToCart('Blå Submariner')">Legg i handlekurv</button>
+    </div>
+
+    <div class="produkt">
+      <img src="images/vertex.webp" alt="Vertex Klokke">
+      <h2>Vertex Klokke</h2>
+      <p>Presisjon og stil i en moderne pakke.</p>
+      <button onclick="addToCart('Vertex Klokke')">Legg i handlekurv</button>
+    </div>
+
+    <div class="produkt">
+      <img src="images/greysub.jpg" alt="Grå Submariner">
+      <h2>Grå Submariner</h2>
+      <p>En sofistikert og diskré klokke.</p>
+      <button onclick="addToCart('Grå Submariner')">Legg i handlekurv</button>
+    </div>
+
+    <div class="produkt">
+      <img src="images/long.jpg" alt="Long Edition">
+      <h2>Long Edition</h2>
+      <p>Et elegant ur med en klassisk profil.</p>
+      <button onclick="addToCart('Long Edition')">Legg i handlekurv</button>
+    </div>
+  </main>
+
+  <script>
+    const cartItems = document.getElementById('cart-items');
+
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    renderCart();
+
+    function addToCart(itemName) {
+      cart.push(itemName);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function emptyCart() {
+      cart = [];
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      cartItems.innerHTML = "";
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        cartItems.appendChild(li);
+      });
+    }
+
+    // --- TOGGLE MINI CART ---
+    const toggleBtn = document.getElementById("toggle-cart");
+    const cartContent = document.getElementById("cart-content");
+
+    toggleBtn.addEventListener("click", () => {
+      if (cartContent.style.display === "none") {
+        cartContent.style.display = "block";
+        toggleBtn.textContent = "−";
+      } else {
+        cartContent.style.display = "none";
+        toggleBtn.textContent = "+";
+      }
+    });
+  </script>
+</body>
+</html>

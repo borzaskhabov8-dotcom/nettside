@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidløse Klokker - Alle Produkter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #444;
+    }
+    nav a {
+      color: white;
+      padding: 1rem;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background-color: #666;
+    }
+    .produkter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .produkt {
+      width: 300px;
+      background-color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .produkt img {
+      max-width: 100%;
+      height: auto;
+    }
+    .kurv {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Søte katter til salgsr</h1>
+    <p>Søte katter å ha med hjemme!</p>
+  </header>
+  <nav>
+    <a href="index.html">Hjem</a>
+    <a href="product.html">Alle Produkter</a>
+    <a href="katter.html">Søte katter</a>
+  </nav>
+
+  <div class="kurv">
+    <h3>Handlekurv</h3>
+    <ul id="cart-items"></ul>
+    <button onclick="emptyCart()">Tøm Handlekurv</button>
+  </div>
+
+  <main class="produkter">
+    <!-- LEGG TIL NYE PRODUKTER HER -->
+    <!-- Kopier en .produkt-blokk nedenfor og lim inn flere for å vise nye klokker -->
+    <!-- Bytt ut bildefilen (src="...") med ny sti og oppdater tittel og beskrivelse -->
+
+    <div class="produkt">
+      <img src="images\MM.jpg" alt="Klassisk katt">
+      <h2>Klassisk Veggklokke</h2>
+      <p>Et tidløst design som passer i alle rom.</p>
+      <button onclick="addToCart('Klassisk katt')">Legg i handlekurv</button>
+    </div>
+
+ <div class="produkt">
+      <img src="images\MM.jpg" alt="Klassisk katt">
+      <h2>Klassisk Veggklokke</h2>
+      <p>Et tidløst design som passer i alle rom.</p>
+      <button onclick="addToCart('Klassisk katt')">Legg i handlekurv</button>
+    </div>
+
+
+  <div class="produkt">
+      <img src="images\MM.jpg" alt="Klassisk katt">
+      <h2>Klassisk Veggklokke</h2>
+      <p>Et tidløst design som passer i alle rom.</p>
+      <button onclick="addToCart('Klassisk katt')">Legg i handlekurv</button>
+    </div>
+
+
+  <div class="produkt">
+      <img src="images\MM.jpg" alt="Klassisk katt">
+      <h2>Klassisk Veggklokke</h2>
+      <p>Et tidløst design som passer i alle rom.</p>
+      <button onclick="addToCart('Klassisk katt')">Legg i handlekurv</button>
+    </div>
+
+
+  
+   <div class="produkt">
+      <img src="images\MM.jpg" alt="Klassisk katt">
+      <h2>Klassisk Veggklokke</h2>
+      <p>Et tidløst design som passer i alle rom.</p>
+      <button onclick="addToCart('Klassisk katt')">Legg i handlekurv</button>
+    </div>
+
+
+  </main>
+
+  <script>
+    const cartItems = document.getElementById('cart-items');
+
+    function addToCart(itemName) {
+      const li = document.createElement('li');
+      li.textContent = itemName;
+      cartItems.appendChild(li);
+    }
+
+    function emptyCart() {
+      cartItems.innerHTML = '';
+    }
+  </script>
+</body>
+</html>
